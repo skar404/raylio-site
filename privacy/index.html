@@ -1,10 +1,84 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Raylio Privacy Policy</title><link rel="stylesheet" href="/style.css">
-<main><a href="/">Raylio home</a><h1>Raylio Privacy Policy</h1>
-<p>Raylio calculates the clear-sky UV Index on your device. You can grant location access while using the app or enter coordinates manually.</p>
-<h2>What stays on your device</h2><p>Raylio saves the last selected coordinates, altitude, location source, time, time zone and snow setting. A bundled city directory supplies the nearest city name. The clear-sky calculation works offline. Raylio also saves the most recent weather comparison for one location and day. Raylio has no account, advertising or analytics SDK.</p>
-<h2>When Raylio sends coordinates</h2><p>In <strong>Weather forecast comparison</strong>, tapping <strong>Load weather forecasts</strong> sends your selected coordinates to Apple Weather and Open-Meteo. Open-Meteo also receives the altitude and requested time interval. While the comparison is open, it can request updated data if the location or day changes. Opening or returning to the main screen calculates the clear-sky estimate on your device.</p>
-<p>The providers receive your connection’s IP address. Open-Meteo may log IP addresses for maintenance and misuse prevention. Its troubleshooting logs can include requested coordinates and are deleted after 90 days. Raylio does not use this information to track you. Read the <a href="https://open-meteo.com/en/terms">Open-Meteo privacy policy</a> and <a href="https://www.apple.com/legal/privacy/">Apple privacy policy</a>.</p>
-<h2>Your choices</h2><p>Change location access in your device’s Settings or enter a different location to replace the saved point. Deleting Raylio removes its local app data. If you email support, the developer receives the address and information you send and uses them to respond.</p>
-<p>Contact <a href="mailto:denis@malina.page?subject=Raylio%20privacy">denis@malina.page</a> with privacy questions. <a href="/support/">Raylio Support</a></p></main></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raylio Privacy Policy</title>
+<meta name="description" content="What Raylio stores on your device, what it sends to Open-Meteo and Apple Maps, and the data sources it uses.">
+<link rel="canonical" href="https://raylio.app/privacy/">
+<meta name="theme-color" content="#cfe0ea">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="strip">
+<header class="wrap site-header">
+<a href="/" class="brand"><img src="/assets/icon-192.png" width="36" height="36" alt="">Raylio</a>
+<nav class="nav" aria-label="Main"><a href="/support/">Support</a><a href="/privacy/" aria-current="page">Privacy</a></nav>
+</header>
+</div>
+<main class="article">
+<h1>Raylio Privacy Policy</h1>
+<p class="meta">Last updated: December 8, 2026</p>
+<p>Raylio calculates the clear-sky UV Index on your device. It has no account, no advertising, no tracking and no third-party analytics.</p>
+
+<h2>What stays on your device</h2>
+<p>Raylio stores the following on your device only. It is shared with Raylio’s widgets and Apple Watch app where needed.</p>
+<ul>
+<li>your latest GPS location;</li>
+<li>the places you save, with their name or address, coordinates, altitude and time zone;</li>
+<li>your snow overrides for places and months;</li>
+<li>your settings, such as whether the 3D map is shown;</li>
+<li>recently loaded forecasts, cached for up to one day.</li>
+</ul>
+<p>Raylio does not keep a history of your locations. Tap Edit in Places to delete a saved place. Deleting the app removes its local data.</p>
+
+<h2>The offline calculation</h2>
+<p>The clear-sky UV Index is calculated on your device from your location, altitude, the position of the sun and bundled ozone data. The calculation never needs the network, and neither do nearby city names, snow data or peak labels, which are bundled with the app.</p>
+
+<h2>Automatic Open-Meteo requests</h2>
+<p>When your device is online, Raylio loads data from <a href="https://open-meteo.com/en/terms">Open-Meteo</a> automatically, without any action from you.</p>
+<ul>
+<li><strong>UV forecast.</strong> The app and its widgets send the coordinates and altitude of the place shown, and the requested time range, to api.open-meteo.com.</li>
+<li><strong>CAMS aerosol (haze) forecast.</strong> The app and its widgets, at most every 12 hours per place and day, sends the coordinates of the place shown to air-quality-api.open-meteo.com. The Apple Watch app does this too, and it is the only thing the watch loads.</li>
+</ul>
+<p>Open-Meteo also sees your IP address. It may log requested coordinates and IP addresses for troubleshooting, service maintenance and abuse prevention. Read the <a href="https://open-meteo.com/en/terms">Open-Meteo terms and privacy policy</a>. Raylio does not use this information to identify or track you, and sends no other data to Open-Meteo. With no connection, Raylio shows the clear-sky calculation and sends nothing.</p>
+
+<h2>Apple Maps place search</h2>
+<p>When you type in the search field for a city or address, Apple Maps receives your search text and connection information, including your IP address, to suggest places. Selecting a suggestion requests the place’s details from Apple Maps. If a result has no time zone, Raylio asks Apple’s geocoding service for the time zone of its coordinates. Altitude comes from elevation data bundled with the app. Apple’s handling of this data is described in the <a href="https://www.apple.com/legal/privacy/">Apple privacy policy</a>.</p>
+
+<h2>Location access</h2>
+<p>Raylio asks for location access only while you use the app. You can decline and search for a place instead, or change this at any time in your device’s Settings. Raylio never asks for location access in the background.</p>
+
+<h2>What is declared in App Privacy</h2>
+<p>The App Store privacy details for Raylio list two data types, both used for App Functionality, not linked to you and not used for tracking:</p>
+<ul>
+<li><strong>Precise Location</strong>: the coordinates of the place shown, sent to Open-Meteo to load the forecast.</li>
+<li><strong>Other Diagnostic Data</strong>: technical request and connection information, such as your IP address and the time of a request, that reaches Open-Meteo when a forecast is loaded.</li>
+</ul>
+<p>Raylio has no crash-reporting or analytics service of its own, and the developer does not receive this data.</p>
+
+<h2>Contacting the developer</h2>
+<p>If you email support, the developer receives your address and what you send, and uses it only to reply. Write to <a href="mailto:denis@malina.page?subject=Raylio%20privacy">denis@malina.page</a> with privacy questions.</p>
+
+<h2>Data sources and attribution</h2>
+<ul>
+<li><strong>Open-Meteo</strong>: UV forecast and air-quality data, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+<li><strong>Copernicus Atmosphere Monitoring Service (CAMS)</strong>: aerosol optical depth contains modified Copernicus Atmosphere Monitoring Service information 2026, via the Open-Meteo Air Quality API. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains. See the <a href="https://apps.ecmwf.int/datasets/licences/copernicus/">CAMS data licence</a>.</li>
+<li><strong>NASA</strong>: Nimbus-7/TOMS ozone climatology, and MODIS/Terra monthly snow cover (via NASA GIBS), bundled with the app.</li>
+<li><strong>NOAA</strong>: ETOPO elevation data, bundled with the app, and the NOAA/NREL solar position algorithm. The clear-sky tables come from the NCAR TUV model.</li>
+<li><strong>Natural Earth</strong>: city locations, rivers, lakes, urban areas and major roads, public domain.</li>
+<li><strong>GeoNames</strong>: city names and mountain summits, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, from <a href="https://www.geonames.org/">geonames.org</a>.</li>
+</ul>
+<div class="callout"><p>Clouds are not sunscreen. Up to 80% of UV passes through clouds, and gaps in clouds can raise UV above the clear-sky value. The clear-sky UV Index is an estimate, not a measurement.</p></div>
+<p>Questions? See <a href="/support/">Raylio Support</a>.</p>
+
+</main>
+<footer class="wrap site-footer">
+<div class="foot-row"><span>Raylio · Denis Malin</span><nav class="foot-links" aria-label="Footer"><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="https://malina.page/">All projects</a></nav></div>
+<p class="attrib">Data: Open-Meteo (CC BY 4.0), Copernicus Atmosphere Monitoring Service, NASA, NOAA, Natural Earth, GeoNames (CC BY 4.0).</p>
+</footer>
+</body>
+</html>

@@ -1,9 +1,76 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Raylio Support</title><link rel="stylesheet" href="/style.css">
-<main><a href="/">Raylio home</a><h1>Raylio Support</h1>
-<p>For help with Raylio, email <a href="mailto:denis@malina.page?subject=Raylio%20support">denis@malina.page</a>. Include your device model, iOS or iPadOS version, and what you saw on screen.</p>
-<h2>How do I use Raylio offline?</h2><p>Allow location access while using the app or tap <strong>Enter coordinates manually</strong>. Enter latitude, longitude, altitude in meters and the location’s time zone. Raylio uses bundled data to calculate the clear-sky UV Index. It remembers your last location for the next time you open the app.</p>
-<h2>Which time does the chart show?</h2><p>The time zone appears above the chart. GPS locations use the device time zone. For a manual location, enter its time zone, such as Europe/Paris. Tap or drag across the chart to inspect an hour.</p>
-<h2>Why do the weather forecasts differ?</h2><p>Clear-sky UV Index is an on-device estimate for a cloudless sky. Actual cloud cover can lower UV or raise it when sunlight passes through gaps. To see provider forecasts, open <strong>Weather forecast comparison</strong> and tap <strong>Load weather forecasts</strong>. This requires an internet connection.</p>
-<p><a href="/privacy/">Privacy policy</a></p></main></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raylio Support — Raylio: UV Index</title>
+<meta name="description" content="Help for Raylio: UV Index. How offline clear-sky UV works, source labels, places, snow, widgets, Apple Watch and how to contact support.">
+<link rel="canonical" href="https://raylio.app/support/">
+<meta name="theme-color" content="#cfe0ea">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="strip">
+<header class="wrap site-header">
+<a href="/" class="brand"><img src="/assets/icon-192.png" width="36" height="36" alt="">Raylio</a>
+<nav class="nav" aria-label="Main"><a href="/support/" aria-current="page">Support</a><a href="/privacy/">Privacy</a></nav>
+</header>
+</div>
+<main class="article">
+<h1>Raylio Support</h1>
+<p class="meta">Raylio: UV Index for iPhone, iPad and Apple Watch.</p>
+<div class="callout"><p>Write to <a href="mailto:denis@malina.page?subject=Raylio%20support">denis@malina.page</a>. Please include your device model, your iOS version and what you saw, so the problem can be reproduced. A screenshot helps.</p></div>
+<p>Raylio is free and needs no account. Most questions are answered below.</p>
+
+<h2>Questions</h2>
+<div class="faq">
+<details><summary>How does Raylio work offline?</summary>
+<p>Raylio calculates the clear-sky UV Index on your device from your location, altitude, the position of the sun and bundled ozone data. None of that needs a network, so it keeps working on a trail, on a glacier or abroad without roaming. To check it, turn on Airplane Mode and relaunch: the sheet labels the source “Clear sky · offline”.</p></details>
+
+<details><summary>What do the source labels mean?</summary>
+<p>The sheet always says where the number comes from.</p>
+<ul>
+<li><strong>Open-Meteo forecast</strong>: with a connection, Raylio loaded the Open-Meteo UV forecast, which accounts for clouds. It is drawn as a solid line.</li>
+<li><strong>Clear sky · CAMS haze</strong>: the clear-sky calculation, refined with CAMS aerosol (haze) data loaded when you were online.</li>
+<li><strong>Clear sky · offline</strong>: the clear-sky calculation made on your device, with no forecast or aerosol data.</li>
+</ul>
+<p>The clear-sky curve stays on the chart as a dashed line. Without a recent forecast, Raylio shows the clear-sky calculation.</p></details>
+
+<details><summary>Why does the forecast differ from the clear-sky curve?</summary>
+<p>The forecast accounts for clouds, and the clear-sky curve assumes none. Clouds are not sunscreen. Up to 80% of UV passes through clouds, and gaps in clouds can raise UV above the clear-sky value. The clear-sky UV Index is an estimate, not a measurement.</p></details>
+
+<details><summary>How do I add or remove a place?</summary>
+<p>Drag the sheet on the home screen up to see Places and use the search field there to search for a city or address, then tap a suggestion to save it. To remove a place, tap Edit in Places and tap the red minus next to it. Searching uses Apple Maps and needs a connection; opening a saved place works offline.</p></details>
+
+<details><summary>How is snow set, and how do I change it?</summary>
+<p>Snow reflects UV back up. Raylio sets snow on the ground automatically for each place and month from NASA MODIS snow-cover data. To change it, tap the Snow chip above the chart. The change applies to that place for the current month; next month the map decides again. Settings shows “Snow on the ground: Automatic”.</p></details>
+
+<details><summary>How do I see the clear-sky UV Index on a peak?</summary>
+<p>Tap the name of a nearby peak on the map to see the clear-sky UV Index at its summit.</p></details>
+
+<details><summary>How do I add widgets?</summary>
+<p>Touch and hold the Home Screen, tap Edit, then Add Widget, and choose Raylio. For the Lock Screen, touch and hold the Lock Screen, tap Customize and add a Raylio widget. Widgets show the same source as the app and refresh when a connection is available.</p></details>
+
+<details><summary>How do I add the Apple Watch complication?</summary>
+<p>Install Raylio from the Watch app on your iPhone, then touch and hold your watch face, tap Edit and add a Raylio complication. The watch calculates the clear-sky UV Index itself and loads only aerosol data when it is online.</p></details>
+
+<details><summary>How do I turn off the 3D map to save battery?</summary>
+<p>Tap the gear button over the map to open Settings and turn off “Show the 3D map”. The map uses the most battery, so turning it off is useful on hikes and long days outdoors. The UV Index, the peak, the chart and your places work the same, offline too.</p></details>
+
+<details><summary>Which time zone does the chart use?</summary>
+<p>Each place uses its own local time, so the chart and today’s peak for a place you are heading to follow that place’s clock, not your device’s.</p></details>
+</div>
+
+<h2>Privacy</h2>
+<p>See the <a href="/privacy/">Privacy Policy</a> for what stays on your device and what is sent to Open-Meteo.</p>
+
+</main>
+<footer class="wrap site-footer">
+<div class="foot-row"><span>Raylio · Denis Malin</span><nav class="foot-links" aria-label="Footer"><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="https://malina.page/">All projects</a></nav></div>
+<p class="attrib">Data: Open-Meteo (CC BY 4.0), Copernicus Atmosphere Monitoring Service, NASA, NOAA, Natural Earth, GeoNames (CC BY 4.0).</p>
+</footer>
+</body>
+</html>
