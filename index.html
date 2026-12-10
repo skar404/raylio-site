@@ -7,7 +7,7 @@
 <meta name="description" content="Raylio calculates the clear-sky UV Index on your iPhone from location, altitude, sun position and bundled ozone data, even with no signal. Free for iPhone, iPad and Apple Watch.">
 <link rel="canonical" href="https://raylio.app/">
 <meta name="apple-itunes-app" content="app-id=6840939084">
-<meta name="theme-color" content="#fbfaf4">
+<meta name="theme-color" content="#f8f7f2">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Raylio">
 <meta property="og:title" content="Raylio: UV Index — even offline">
@@ -25,25 +25,31 @@
 <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/studio.css?v=508b96f437">
+<link rel="stylesheet" href="/style.css?v=2f6ebc901f">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="wrap site-header">
-<a href="/" class="brand"><img src="/assets/icon-192.png" width="40" height="40" alt="">Raylio</a>
-<nav class="nav" aria-label="Main"><a class="opt" href="#features">Features</a><a class="opt" href="#watch">Widgets &amp; Watch</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a></nav>
-<a href="https://apps.apple.com/app/id6840939084"><img class="badge badge-sm" src="/assets/badge-black.svg" width="120" height="40" alt="Download on the App Store"></a>
+  <div class="studio-identity">
+    <a class="studio-author" href="https://malina.page/"><img class="studio-mark" src="/assets/gecko.png" width="32" height="32" alt="">malina.page</a>
+    <span class="studio-divider" aria-hidden="true">/</span><a class="studio-project" href="/">Raylio</a>
+  </div>
+  <nav class="nav" aria-label="Main">
+    <a href="/#features">Features</a><a href="/#watch">Widgets &amp; Watch</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a>
+  </nav>
 </header>
 
-<main>
+<main id="main">
 <section class="wrap hero">
 <div class="hero-grid">
 <div>
-<p class="avail"><span aria-hidden="true"></span>Free on the App Store · iPhone, iPad, Apple Watch</p>
+<p class="avail studio-product-intro"><img src="/assets/icon-192.png" width="38" height="38" alt="">iPhone, iPad &amp; Apple Watch</p>
 <h1>The UV Index,<br><em>even offline.</em></h1>
 <p class="lede">Raylio calculates the clear-sky UV Index on your iPhone from your location, altitude, the sun’s position and bundled ozone data. It keeps working on a trail, on a glacier or at a beach abroad, with no signal.</p>
-<div class="cta"><a href="https://apps.apple.com/app/id6840939084"><img class="badge" src="/assets/badge-black.svg" width="162" height="54" alt="Download on the App Store"></a><small>Free · iOS 17 and later</small></div>
+<div class="cta"><a class="studio-store" href="https://apps.apple.com/app/id6840939084" aria-label="Download Raylio on the App Store"><img src="/assets/badge-black.svg" width="120" height="40" alt="Download on the App Store"></a><small>Free · iOS 17 and later</small></div>
 </div>
-<figure class="hero-phone"><img class="ph" src="/assets/screen-map.webp" width="660" height="1434" alt="Raylio home screen: a 3D map of Fitz Roy with the sun’s rays, and a sheet showing UV Index 5, Moderate"></figure>
+<figure class="hero-phone"><span class="iphone"><img src="/assets/screen-map.webp" width="660" height="1434" fetchpriority="high" alt="Raylio home screen: a 3D map of Fitz Roy with the sun’s rays, and a sheet showing UV Index 5, Moderate"></span><figcaption><span>Fitz Roy</span><span>3,405 m</span></figcaption></figure>
 </div>
 </section>
 
@@ -51,35 +57,32 @@
 <h2>The sun over your place</h2>
 <p class="sub">A 3D map of the terrain around you shows where the sun is and how high it climbs today. The map is an illustration, and its scale is exaggerated.</p>
 <div class="g3">
-<article><img class="ph" src="/assets/screen-sunpath.webp" width="660" height="1434" loading="lazy" alt="Raylio over Kihei, Maui: the sun’s rays on a low-poly island and UV Index 4, Moderate"><h3>The sun’s path</h3><p>Swipe from the sun to move it through the day. Nearby peaks are labeled: tap one to see the clear-sky UV Index at its summit.</p></article>
-<article><img class="ph" src="/assets/screen-offline.webp" width="660" height="1434" loading="lazy" alt="Raylio offline: UV Index 7, High, labeled Clear sky · offline"><h3>Works with no signal</h3><p>Without a recent forecast, Raylio shows its own clear-sky calculation, and the source is always labeled: “Clear sky · offline”.</p></article>
-<article><img class="ph" src="/assets/screen-places.webp" width="660" height="1434" loading="lazy" alt="Places list with Cusco, Copacabana and Queenstown, each with its own UV Index and local time"><h3>Every place on your trip</h3><p>Search for a city or address and save it. Each place shows its own UV Index in its local time.</p></article>
+<article><div class="screen-mat"><span class="iphone"><img src="/assets/screen-sunpath.webp" width="660" height="1434" loading="lazy" alt="Raylio over Kihei, Maui: the sun’s rays on a low-poly island and UV Index 4, Moderate"></span></div><h3>The sun’s path</h3><p>Swipe from the sun to move it through the day. Nearby peaks are labeled: tap one to see the clear-sky UV Index at its summit.</p></article>
+<article><div class="screen-mat"><span class="iphone"><img src="/assets/screen-offline.webp" width="660" height="1434" loading="lazy" alt="Raylio offline: UV Index 7, High, labeled Clear sky · offline"></span></div><h3>Works with no signal</h3><p>Without a recent forecast, Raylio shows its own clear-sky calculation, and the source is always labeled: “Clear sky · offline”.</p></article>
+<article><div class="screen-mat"><span class="iphone"><img src="/assets/screen-places.webp" width="660" height="1434" loading="lazy" alt="Places list with Cusco, Copacabana and Queenstown, each with its own UV Index and local time"></span></div><h3>Every place on your trip</h3><p>Search for a city or address and save it. Each place shows its own UV Index in its local time.</p></article>
 </div>
 </section>
 
 <section class="wrap section">
-<h2>What Raylio shows</h2>
+<h2>Reading the UV Index</h2>
 <div class="fgrid">
-<article class="fcard"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><h3>The sun over your place</h3><p>A 3D map shows where the sun is and how high it climbs today. Tap a nearby peak to see the clear-sky UV Index at its summit.</p></article>
-<article class="fcard"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c3-8 6-11 9-11s6 3 9 11"/><path d="M3 21h18"/></svg><h3>Now and today’s peak</h3><p>The UV Index now with its WHO category, and when today’s peak comes. Drag across the chart to read any hour.</p></article>
-<article class="fcard"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"/><path d="M3 3l18 18"/></svg><h3>Works offline</h3><p>With a connection, the Open-Meteo forecast accounts for clouds. Without one, the clear-sky calculation runs on the phone. The source is always labeled.</p></article>
-<article class="fcard"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M4 6l16 12M20 6L4 18"/></svg><h3>Snow, set for you</h3><p>Snow reflects UV back up. Raylio sets snow on the ground for each place and month from NASA snow-cover data. Switch it with the Snow chip.</p></article>
-<article class="fcard"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><h3>Places for your trip</h3><p>Search for a city or address. Each saved place shows its own UV Index in its local time.</p></article>
-<article class="fcard"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="5" width="12" height="14" rx="3.5"/><path d="M9 5l1-3h4l1 3M9 19l1 3h4l1-3"/></svg><h3>Widgets and Apple Watch</h3><p>Home Screen and Lock Screen widgets. On Apple Watch, Raylio calculates on the watch itself, with complications.</p></article>
+<article class="fcard"><h3>Now and today’s peak</h3><p>The UV Index now with its WHO category, and when today’s peak comes. Drag across the chart to read any hour.</p></article>
+<article class="fcard"><h3>Forecast and clear sky</h3><p>With a connection, the Open-Meteo forecast accounts for clouds. Without one, the clear-sky calculation runs on the phone. The source is always labeled.</p></article>
+<article class="fcard"><h3>Snow, set for you</h3><p>Snow reflects UV back up. Raylio sets snow on the ground for each place and month from NASA snow-cover data. Switch it with the Snow chip.</p></article>
 </div>
 </section>
 
 <section id="watch" class="wrap section">
 <div class="g2">
 <div><p class="eyebrow">Widgets and Apple Watch</p><h2>Your UV at a glance</h2><p class="sub">Add Raylio to your Home Screen and Lock Screen. On Apple Watch it calculates the clear-sky UV Index on the watch itself, with complications for your watch face.</p></div>
-<figure class="duo"><img class="ph" src="/assets/screen-widgets.webp" width="660" height="1434" loading="lazy" alt="Raylio widgets on the Home Screen for Mauna Kea, Haleakalā and Bora Bora"><img class="watch" src="/assets/watch.webp" width="360" height="576" loading="lazy" alt="Raylio on Apple Watch: clear-sky UV 6, High, clear-sky peak 16 at 11:42"></figure>
+<figure class="duo"><span class="iphone"><img src="/assets/screen-widgets.webp" width="660" height="1434" loading="lazy" alt="Raylio widgets on the Home Screen for Mauna Kea, Haleakalā and Bora Bora"></span><img class="watch" src="/assets/watch.webp" width="360" height="576" loading="lazy" alt="Raylio on Apple Watch: clear-sky UV 6, High, clear-sky peak 16 at 11:42"></figure>
 </div>
 </section>
 
 <section class="band">
 <div class="wrap">
 <div><h2>Clouds are not sunscreen</h2><p>Up to 80% of UV passes through clouds, and gaps in clouds can raise UV above the clear-sky value. The clear-sky UV Index is an estimate, not a measurement.</p></div>
-<a href="https://apps.apple.com/app/id6840939084"><img class="badge" src="/assets/badge-black.svg" width="168" height="56" loading="lazy" alt="Download on the App Store"></a>
+<a class="studio-store" href="https://apps.apple.com/app/id6840939084" aria-label="Download Raylio on the App Store"><img src="/assets/badge-black.svg" width="168" height="56" loading="lazy" alt="Download on the App Store"></a>
 </div>
 </section>
 </main>
