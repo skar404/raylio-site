@@ -74,6 +74,7 @@ def render(lang, page):
         links += '\n' + link_list(page)
     values = {
         'lang': lang, 'dir': 'rtl' if lang in RTL else 'ltr', 'url': SITE['base'] + url(lang, page), 'links': links,
+        'studio_url': 'https://malina.page' + url(lang, 'index'),  # malina.page is in the same languages
         'menu': menu(lang, page), 'script_words': script_words(words),
         'english_app': '' if english or not SITE.get('app_in_english') else f' <span>· {words["in_english"]}</span>',
         'main_lang': ' lang="en" dir="ltr"' if only_english else '',
