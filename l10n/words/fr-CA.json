@@ -1,0 +1,20 @@
+{
+ "like": "fr",
+ "support": "Soutien",
+ "s_title": "Soutien Raylio — Raylio : indice UV",
+ "s_h1": "Soutien Raylio",
+ "clouds_title": "Les nuages ne sont pas un écran solaire",
+ "s_q1": "Comment Raylio fonctionne-t-il hors ligne?",
+ "s_q2": "Que signifient les mentions de la source?",
+ "s_q3": "Pourquoi les prévisions diffèrent-elles de la courbe par ciel dégagé?",
+ "s_a3": "<p>Les prévisions tiennent compte des nuages, tandis que la courbe par ciel dégagé suppose qu’il n’y en a pas. Les nuages ne sont pas un écran solaire. Jusqu’à 80 % des UV les traversent, et lors d’une éclaircie, les UV peuvent dépasser la valeur par ciel dégagé. L’indice UV par ciel dégagé est une estimation, pas une mesure.</p>",
+ "s_q4": "Comment ajouter ou supprimer un lieu?",
+ "s_a4": "<p>Sur l’écran principal, faites glisser le panneau vers le haut pour voir Lieux, recherchez-y une ville ou une adresse, puis touchez une suggestion pour l’enregistrer. Pour supprimer un lieu, touchez Modifier dans Lieux, puis le signe moins rouge à côté de son nom. La recherche utilise Apple Plans et demande une connexion; un lieu enregistré s’ouvre aussi hors ligne.</p>",
+ "s_q5": "Comment la neige est-elle réglée, et comment la changer?",
+ "s_a5": "<p>La neige renvoie les UV vers le haut. Raylio règle automatiquement la neige au sol pour chaque lieu et chaque mois d’après les données d’enneigement NASA MODIS. Pour changer ce réglage, touchez le bouton Neige au-dessus du graphique. Le changement vaut pour ce lieu et pour le mois en cours; le mois suivant, la carte décide à nouveau. Les Réglages affichent « Neige au sol : Automatique ».</p>",
+ "s_q6": "Comment voir l’indice UV par ciel dégagé sur un sommet?",
+ "s_q7": "Comment ajouter des widgets?",
+ "s_q8": "Comment ajouter la complication sur l’Apple Watch?",
+ "s_q9": "Comment désactiver la carte 3D pour économiser la pile?",
+ "s_q10": "Quel fuseau horaire le graphique utilise-t-il?"
+}

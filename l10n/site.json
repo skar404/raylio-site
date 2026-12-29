@@ -1,0 +1,15 @@
+{
+ "base": "https://raylio.app",
+ "pages": {
+  "index": {
+   "address": ""
+  },
+  "support": {
+   "address": "support/"
+  },
+  "privacy": {
+   "address": "privacy/",
+   "english": true
+  }
+ }
+}

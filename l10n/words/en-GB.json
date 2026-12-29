@@ -1,0 +1,13 @@
+{
+ "like": "en",
+ "path_text": "Swipe from the sun to move it through the day. Nearby peaks are labelled: tap one to see the clear-sky UV Index at its summit.",
+ "offline_alt": "Raylio offline: UV Index 7, High, labelled Clear sky · offline",
+ "offline_text": "Without a recent forecast, Raylio shows its own clear-sky calculation, and the source is always labelled: ‘Clear sky · offline’.",
+ "forecast_text": "With a connection, the Open-Meteo forecast accounts for clouds. Without one, the clear-sky calculation runs on the phone. The source is always labelled.",
+ "clouds_title": "Clouds are not sun cream",
+ "s_a1": "<p>Raylio calculates the clear-sky UV Index on your device from your location, altitude, the position of the sun and bundled ozone data. None of that needs a network, so it keeps working on a trail, on a glacier or abroad without roaming. To check it, turn on Aeroplane Mode and relaunch: the sheet labels the source ‘Clear sky · offline’.</p>",
+ "s_a3": "<p>The forecast accounts for clouds, and the clear-sky curve assumes none. Clouds are not sun cream. Up to 80% of UV passes through clouds, and gaps in clouds can raise UV above the clear-sky value. The clear-sky UV Index is an estimate, not a measurement.</p>",
+ "s_a5": "<p>Snow reflects UV back up. Raylio sets snow on the ground automatically for each place and month from NASA MODIS snow-cover data. To change it, tap the Snow chip above the chart. The change applies to that place for the current month; next month the map decides again. Settings shows ‘Snow on the ground: Automatic’.</p>",
+ "s_a7": "<p>Touch and hold the Home Screen, tap Edit, then Add Widget, and choose Raylio. For the Lock Screen, touch and hold the Lock Screen, tap Customise and add a Raylio widget. Widgets show the same source as the app and refresh when a connection is available.</p>",
+ "s_a9": "<p>Tap the gear button over the map to open Settings and turn off ‘Show the 3D map’. The map uses the most battery, so turning it off is useful on hikes and long days outdoors. The UV Index, the peak, the chart and your places work the same, offline too.</p>"
+}

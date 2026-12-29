@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+{{links}}
+<meta name="apple-itunes-app" content="app-id=6840939084">
+<meta name="theme-color" content="#f8f7f2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Raylio">
+<meta property="og:title" content="{{og_title}}">
+<meta property="og:description" content="{{og_description}}">
+<meta property="og:url" content="{{url}}">
+<meta property="og:image" content="https://raylio.app/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{og_alt}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{og_title}}">
+<meta name="twitter:description" content="{{og_description}}">
+<meta name="twitter:image" content="https://raylio.app/assets/og-image.jpg">
+<meta name="twitter:image:alt" content="{{og_alt}}">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/studio.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">{{skip}}</a>
+<header class="wrap site-header">
+  <div class="studio-identity">
+    <a class="studio-author" href="https://malina.page/"><img class="studio-mark" src="/assets/gecko.png" width="32" height="32" alt="">malina.page</a>
+    <span class="studio-divider" aria-hidden="true">/</span><a class="studio-project" href="{{index_url}}">Raylio</a>
+  </div>
+  <nav class="nav" aria-label="{{nav}}">
+    <a href="{{index_url}}#features">{{features}}</a><a href="{{index_url}}#watch">{{widgets_watch}}</a><a href="{{support_url}}">{{support}}</a><a href="{{privacy_url}}">{{privacy}}</a>
+  </nav>
+  {{menu}}
+</header>
+
+<main id="main">
+<section class="wrap hero">
+<div class="hero-grid">
+<div>
+<p class="avail studio-product-intro"><img src="/assets/icon-192.png" width="38" height="38" alt="">{{platforms}}</p>
+<h1>{{h1}}</h1>
+<p class="lede">{{lede}}</p>
+<div class="cta"><a class="studio-store" href="https://apps.apple.com/app/id6840939084" aria-label="{{store_app}}"><img src="/assets/badge-black.svg" width="120" height="40" alt="{{store}}"></a><small>{{free}}</small></div>
+</div>
+<figure class="hero-phone"><span class="iphone"><img src="/assets/screen-map.webp" width="660" height="1434" fetchpriority="high" alt="{{hero_alt}}"></span><figcaption><span>Fitz Roy</span><span>{{altitude}}</span></figcaption></figure>
+</div>
+</section>
+
+<section id="features" class="wrap section">
+<h2>{{sun_title}}</h2>
+<p class="sub">{{sun_text}}</p>
+<div class="g3">
+<article><div class="screen-mat"><span class="iphone"><img src="/assets/screen-sunpath.webp" width="660" height="1434" loading="lazy" alt="{{path_alt}}"></span></div><h3>{{path_title}}</h3><p>{{path_text}}</p></article>
+<article><div class="screen-mat"><span class="iphone"><img src="/assets/screen-offline.webp" width="660" height="1434" loading="lazy" alt="{{offline_alt}}"></span></div><h3>{{offline_title}}</h3><p>{{offline_text}}</p></article>
+<article><div class="screen-mat"><span class="iphone"><img src="/assets/screen-places.webp" width="660" height="1434" loading="lazy" alt="{{places_alt}}"></span></div><h3>{{places_title}}</h3><p>{{places_text}}</p></article>
+</div>
+</section>
+
+<section class="wrap section">
+<h2>{{reading}}</h2>
+<div class="fgrid">
+<article class="fcard"><h3>{{now_title}}</h3><p>{{now_text}}</p></article>
+<article class="fcard"><h3>{{forecast_title}}</h3><p>{{forecast_text}}</p></article>
+<article class="fcard"><h3>{{snow_title}}</h3><p>{{snow_text}}</p></article>
+</div>
+</section>
+
+<section id="watch" class="wrap section">
+<div class="g2">
+<div><p class="eyebrow">{{watch_label}}</p><h2>{{watch_title}}</h2><p class="sub">{{watch_text}}</p></div>
+<figure class="duo"><span class="iphone"><img src="/assets/screen-widgets.webp" width="660" height="1434" loading="lazy" alt="{{widgets_alt}}"></span><img class="watch" src="/assets/watch.webp" width="360" height="576" loading="lazy" alt="{{watch_alt}}"></figure>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<div><h2>{{clouds_title}}</h2><p>{{clouds_text}}</p></div>
+<a class="studio-store" href="https://apps.apple.com/app/id6840939084" aria-label="{{store_app}}"><img src="/assets/badge-black.svg" width="168" height="56" loading="lazy" alt="{{store}}"></a>
+</div>
+</section>
+</main>
+
+<footer class="wrap site-footer">
+<div class="foot-row"><span dir="ltr">Raylio · Denis Malin</span><nav class="foot-links" aria-label="{{footer}}"><a href="{{support_url}}">{{support}}</a><a href="{{privacy_url}}">{{privacy}}</a><a href="https://malina.page/">{{all_projects}}</a></nav></div>
+<p class="attrib">{{data}}</p>
+</footer>
+</body>
+</html>

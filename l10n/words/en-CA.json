@@ -1,0 +1,7 @@
+{
+ "like": "en",
+ "path_text": "Swipe from the sun to move it through the day. Nearby peaks are labelled: tap one to see the clear-sky UV Index at its summit.",
+ "offline_alt": "Raylio offline: UV Index 7, High, labelled Clear sky · offline",
+ "offline_text": "Without a recent forecast, Raylio shows its own clear-sky calculation, and the source is always labelled: “Clear sky · offline”.",
+ "forecast_text": "With a connection, the Open-Meteo forecast accounts for clouds. Without one, the clear-sky calculation runs on the phone. The source is always labelled."
+}
