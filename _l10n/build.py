@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build the site in every language: python3 l10n/build.py [--check]
+"""Build the site in every language: python3 _l10n/build.py [--check]
 
-Pages come from l10n/<page>.html and l10n/words/<code>.json; the results are committed and not edited by hand.
-This file is the same on arrivals.day and raylio.app, the differences are in l10n/site.json.
+Pages come from _l10n/<page>.html and _l10n/words/<code>.json; the results are committed and not edited by hand.
+This file is the same on arrivals.day and raylio.app, the differences are in _l10n/site.json.
 """
 import hashlib
 import html
@@ -117,7 +117,7 @@ if __name__ == '__main__':
     for name, text in build().items():
         path = ROOT / name
         if check:
-            assert path.read_text(encoding='utf-8') == text, f'{name} is out of date: run python3 l10n/build.py'
+            assert path.read_text(encoding='utf-8') == text, f'{name} is out of date: run python3 _l10n/build.py'
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding='utf-8')

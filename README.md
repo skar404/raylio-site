@@ -6,10 +6,11 @@ Website of [Raylio: UV Index](https://apps.apple.com/app/id6840939084). Plain st
 
 The site is in 64 languages: English at the root, the others under their code (`/de/`, `/zh-Hans/`). The list of languages and the look of the menu are the same on every site of malina.page.
 
-The pages are built from `l10n/`, do not edit `index.html`, `support/`, `privacy/` or the language folders by hand:
+The pages are built from `_l10n/`, do not edit `index.html`, `support/`, `privacy/` or the language folders by hand:
 
-- `l10n/*.html` are the pages with `{{keys}}`, `l10n/words/<code>.json` the words, `l10n/site.json` the settings.
+- GitHub Pages leaves out folders that begin with `_`, so `_l10n/` is not on the site. Do not add `.nojekyll`, it would publish them.
+- `_l10n/*.html` are the pages with `{{keys}}`, `_l10n/words/<code>.json` the words, `_l10n/site.json` the settings.
 - A regional variant such as `es-MX` names its language in `like` and holds only the words that differ.
-- `python3 l10n/build.py` writes the pages and `sitemap.xml`, `--check` tells whether they are up to date.
+- `python3 _l10n/build.py` writes the pages and `sitemap.xml`, `--check` tells whether they are up to date.
 
 The privacy policy is in English only; in the other languages just the header and the footer are translated. The translations are machine-made and have not been read by native speakers.
