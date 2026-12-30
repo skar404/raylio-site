@@ -39,7 +39,14 @@ MENU = [with_regions(FIRST), with_regions(by_name(set(WORDS) - set(FIRST) - set(
 assert sorted(sum(MENU, [])) == sorted(WORDS) == sorted(NAMES), 'the languages, the words and the menu disagree'
 
 
+def only_english(page):
+    """The page has no address in the other languages."""
+    return SITE['pages'][page].get('only') == 'en'
+
+
 def url(lang, page):
+    if only_english(page):
+        lang = 'en'
     return ('/' if lang == 'en' else f'/{lang}/') + SITE['pages'][page]['address']
 
 
@@ -50,7 +57,7 @@ def is_english(lang):
 def in_search(lang, page):
     """Listed in the sitemap and hreflang: not the policy, and not a page that has no translation."""
     about = SITE['pages'][page]
-    return lang in INDEXED_LOCALES and not about.get('policy') and (lang == 'en' or not about.get('english'))
+    return lang in INDEXED_LOCALES and not about.get('policy') and (lang == 'en' or not (about.get('english') or only_english(page)))
 
 
 def search_links(lang, page):
@@ -94,7 +101,8 @@ def sitemaps():
 def menu(lang, page):
     def item(code):
         current = ' aria-current="page"' if code == lang else ''
-        return f'<a href="{url(code, page)}" lang="{code}" hreflang="{code}"{current}><bdi>{NAMES[code]}</bdi></a>'
+        address = url(code, 'index' if only_english(page) and code != lang else page)
+        return f'<a href="{address}" lang="{code}" hreflang="{code}"{current}><bdi>{NAMES[code]}</bdi></a>'
     label = html.escape(WORDS[lang]['language'])
     links = '\n<hr>\n'.join('\n'.join(map(item, group)) for group in MENU)
     return (f'<details class="language-switcher"><summary aria-label="{label}: {NAMES[lang]}"><bdi>{NAMES[lang]}</bdi></summary>'
@@ -117,6 +125,7 @@ def render(lang, page):
         'studio_url': 'https://malina.page' + url(lang, 'index'),  # malina.page is in the same languages
         'menu': menu(lang, page), 'script_words': script_words(words),
         'english_app': '' if english or not SITE.get('app_in_english') else f' <span>· {words["in_english"]}</span>',
+        'calculator': f'<p class="calculator-link">{words["calculator"]}</p>'.replace('{calculator}', url(lang, 'calculator')) if english and 'calculator' in SITE['pages'] else '',
         'main_lang': ' lang="en" dir="ltr"' if only_english else '',
         'only_english': f'<p class="meta" lang="{lang}" dir="auto">{words["page_in_english"]}</p>' if only_english else '',
         'stay_limit_90': words.get('stay_limit', '').replace('{limit}', '90'),
@@ -145,6 +154,8 @@ def build():
     out = {}
     for lang in WORDS:
         for page in SITE['pages']:
+            if only_english(page) and lang != 'en':
+                continue
             name = url(lang, page)[1:]
             out[name + 'index.html' if not name or name.endswith('/') else name] = render(lang, page)
     return {**out, **sitemaps()}
@@ -164,4 +175,4 @@ if __name__ == '__main__':
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding='utf-8')
-    print(f'{len(WORDS)} languages, {len(SITE["pages"])} pages each')
+    print(f'{len(WORDS)} languages, {len(files)} files')
