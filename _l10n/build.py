@@ -19,7 +19,8 @@ WORDS = {p.stem: json.loads(p.read_text(encoding='utf-8')) for p in sorted((HERE
 LIKE = {code: words.pop('like') for code, words in WORDS.items() if 'like' in words}
 WORDS = {code: {**WORDS['en'], **WORDS.get(LIKE.get(code), {}), **words} for code, words in WORDS.items()}
 RTL = {'ar', 'ar-EG', 'he', 'ur', 'pa-Arab'}
-NOT_IN_SEARCH = {'fil', 'pcm', 'yue'}  # hreflang takes only two-letter codes
+# Only these languages are in the sitemaps and hreflang, the others are noindex: to bring one back, add it in site.json.
+INDEXED_LOCALES = SITE['INDEXED_LOCALES']
 
 # The menu is the same on every site of malina.page: ten main languages, then a line, then the others by name.
 # A regional variant stands next to its language.
@@ -42,10 +43,52 @@ def url(lang, page):
     return ('/' if lang == 'en' else f'/{lang}/') + SITE['pages'][page]['address']
 
 
-def link_list(page):
-    link = '<link rel="alternate" hreflang="{}" href="{}">'
-    links = [link.format(l, SITE['base'] + url(l, page)) for l in sum(MENU, []) if l not in NOT_IN_SEARCH]
-    return '\n'.join([*links, link.format('x-default', SITE['base'] + url('en', page))])
+def is_english(lang):
+    return LIKE.get(lang, lang) == 'en'
+
+
+def in_search(lang, page):
+    """Listed in the sitemap and hreflang: not the policy, and not a page that has no translation."""
+    about = SITE['pages'][page]
+    return lang in INDEXED_LOCALES and not about.get('policy') and (lang == 'en' or not about.get('english'))
+
+
+def search_links(lang, page):
+    """What the head tells a search engine. British, Australian and Canadian English repeat the main English page."""
+    lines = [f'<link rel="canonical" href="{SITE["base"]}{url("en" if is_english(lang) else lang, page)}">']
+    if not is_english(lang) and not in_search(lang, page):
+        lines.insert(0, '<meta name="robots" content="noindex">')
+    cluster = [l for l in INDEXED_LOCALES if in_search(l, page)]
+    if in_search(lang, page) and len(cluster) > 1:
+        lines += [f'<link rel="alternate" hreflang="{code}" href="{SITE["base"]}{url(l, page)}">' for code, l in [*zip(cluster, cluster), ('x-default', 'en')]]
+    return '\n'.join(lines)
+
+
+def app_schema(lang):
+    """The app for search engines, in the words of the page."""
+    app, words = SITE['app'], WORDS[lang]
+    plain = lambda key: html.unescape(re.sub(r'<[^>]+>', '', words[key]))
+    data = {
+        '@context': 'https://schema.org', '@type': 'SoftwareApplication', '@id': SITE['base'] + '/#application',
+        'name': app['name'], 'url': SITE['base'] + url(lang, 'index'), 'inLanguage': lang, 'description': plain('description'),
+        'applicationCategory': app['category'], 'operatingSystem': app['systems'], 'softwareRequirements': app['requires'],
+        'downloadUrl': app['store'], 'image': SITE['base'] + app['image'], 'isAccessibleForFree': True,
+        'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD', 'url': app['store']},
+        'author': {'@type': 'Person', 'name': 'Denis Malin', 'url': 'https://malina.page/'},
+        'featureList': [plain(key) for key in app['features']],
+    }
+    return '<script type="application/ld+json">\n' + json.dumps(data, ensure_ascii=False, indent=1).replace('</', '<\\/') + '\n</script>'
+
+
+def sitemaps():
+    """sitemap.xml lists the sitemaps of the languages; hreflang is in HTML only."""
+    head, ns = '<?xml version="1.0" encoding="UTF-8"?>\n', ' xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    out = {'sitemap.xml': f'{head}<sitemapindex{ns}' + ''.join(
+        f'  <sitemap><loc>{SITE["base"]}/sitemap-{l}.xml</loc></sitemap>\n' for l in INDEXED_LOCALES) + '</sitemapindex>\n'}
+    for l in INDEXED_LOCALES:
+        out[f'sitemap-{l}.xml'] = f'{head}<urlset{ns}' + ''.join(
+            f'  <url><loc>{SITE["base"]}{url(l, p)}</loc></url>\n' for p in SITE['pages'] if in_search(l, p)) + '</urlset>\n'
+    return out
 
 
 def menu(lang, page):
@@ -66,14 +109,11 @@ def script_words(words):
 
 def render(lang, page):
     words = WORDS[lang]
-    english = LIKE.get(lang, lang) == 'en'
+    english = is_english(lang)
     only_english = SITE['pages'][page].get('english') and not english
-    # A page with an English text has one address for search: the English one.
-    links = f'<link rel="canonical" href="{SITE["base"]}{url("en" if SITE["pages"][page].get("english") else lang, page)}">'
-    if not SITE['pages'][page].get('english'):
-        links += '\n' + link_list(page)
     values = {
-        'lang': lang, 'dir': 'rtl' if lang in RTL else 'ltr', 'url': SITE['base'] + url(lang, page), 'links': links,
+        'lang': lang, 'dir': 'rtl' if lang in RTL else 'ltr', 'url': SITE['base'] + url(lang, page),
+        'links': search_links(lang, page), 'app_schema': app_schema(lang),
         'studio_url': 'https://malina.page' + url(lang, 'index'),  # malina.page is in the same languages
         'menu': menu(lang, page), 'script_words': script_words(words),
         'english_app': '' if english or not SITE.get('app_in_english') else f' <span>· {words["in_english"]}</span>',
@@ -107,15 +147,17 @@ def build():
         for page in SITE['pages']:
             name = url(lang, page)[1:]
             out[name + 'index.html' if not name or name.endswith('/') else name] = render(lang, page)
-    pages = [SITE['base'] + url(l, p) for p, about in SITE['pages'].items() for l in sum(MENU, []) if l == 'en' or not about.get('english')]
-    out['sitemap.xml'] = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                          + ''.join(f'  <url><loc>{p}</loc></url>\n' for p in pages) + '</urlset>\n')
-    return out
+    return {**out, **sitemaps()}
 
 
 if __name__ == '__main__':
     check = '--check' in sys.argv
-    for name, text in build().items():
+    files = build()
+    for path in ROOT.glob('sitemap-*.xml'):
+        if path.name not in files:
+            assert not check, f'{path.name} is of a language that is not in INDEXED_LOCALES'
+            path.unlink()
+    for name, text in files.items():
         path = ROOT / name
         if check:
             assert path.read_text(encoding='utf-8') == text, f'{name} is out of date: run python3 _l10n/build.py'

@@ -1,5 +1,36 @@
 {
  "base": "https://raylio.app",
+ "INDEXED_LOCALES": [
+  "en",
+  "es",
+  "pt-BR",
+  "de",
+  "fr",
+  "it",
+  "ja",
+  "ko",
+  "zh-Hant",
+  "ru"
+ ],
+ "app": {
+  "name": "Raylio: UV Index",
+  "category": "UtilitiesApplication",
+  "systems": [
+   "iOS",
+   "iPadOS",
+   "watchOS"
+  ],
+  "requires": "iOS 17",
+  "store": "https://apps.apple.com/app/id6840939084",
+  "image": "/assets/og-image.jpg",
+  "features": [
+   "sun_title",
+   "offline_title",
+   "places_title",
+   "snow_title",
+   "watch_title"
+  ]
+ },
  "pages": {
   "index": {
    "address": ""
@@ -9,7 +40,8 @@
   },
   "privacy": {
    "address": "privacy/",
-   "english": true
+   "english": true,
+   "policy": true
   }
  }
 }
